@@ -1,0 +1,153 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>地球 Online｜你和地球相遇多久了？</title>
+<style>
+*{box-sizing:border-box}body{background:#050a18;margin:0;color:#effaff;text-align:center;font:15px system-ui}main,dialog{width:min(100%,450px);background:radial-gradient(ellipse at 50% 22%,#183961,#091126 63%);margin:auto;padding:18px;min-height:100svh}header,footer{display:flex;justify-content:space-between;align-items:center;color:#80ffdc;letter-spacing:2px;font:bold 12px monospace}button,input,a{font:inherit;color:inherit;background:#ffffff0c;border:1px solid #a5daff40;border-radius:14px;padding:12px;cursor:pointer;touch-action:manipulation;text-decoration:none}button:active,a:active{transform:scale(.94);filter:brightness(1.5)}canvas{width:100%;display:block}h1{font-size:26px;margin:4px}p{color:#adbfda;line-height:1.65;margin:10px 0}input[type=date]{width:100%;font-size:20px;color-scheme:dark;text-align:center}.cta{background:#82ffda;color:#092237;width:100%;font-weight:800;margin:12px 0;box-shadow:0 5px #339e97;padding:15px}.cta:active{box-shadow:none}small{font-size:12px;color:#a8bbd3}strong{font:bold clamp(30px,9vw,42px) monospace;color:#ffe5a2;display:block;white-space:nowrap}article{animation:pop .4s ease-out}aside{background:#132440;border:1px solid #91caff30;padding:15px;margin:14px 0 0;border-radius:20px}progress{width:100%;accent-color:#6ff8da}dialog{color:white;min-height:0;padding:14px;border:1px solid #6080a2;border-radius:20px}dialog::backdrop{background:#000c}img{display:block;width:100%;max-height:60svh;object-fit:contain;margin:8px auto}#actions{display:flex;justify-content:center;gap:6px;margin-top:10px}b{color:#86ffdb}@keyframes pop{from{transform:translateY(10px);opacity:.25}}#msg{color:#ffe3ae}
+#sky{touch-action:none;cursor:grab}#sky:active{cursor:grabbing}header button,header a{padding:9px;letter-spacing:0}#themes{margin-bottom:12px}#themes button{padding:8px}.chosen{background:#8df8dd;color:#10203d}dialog img{max-height:55svh}dialog[open]{animation:pop .3s}#mail{background:#192941}#mail a{display:inline-block}#mail button,#mail a{font-size:14px;padding:10px}h1{font-size:24px}main{padding-top:12px}#result{margin-top:10px}#login{margin-top:12px}select{background:#152c48;color:white;padding:10px;border-radius:12px;font:inherit;border:1px solid #547893}#modal button,#modal a{padding:9px;font-size:14px}#fmt{display:flex;justify-content:center;gap:3px}#fmt button{font-size:12px;padding:8px 6px}#picker,#fmt{margin:7px auto}#aliasName{padding:8px;width:46%;font-size:14px}#modal img{max-height:min(49svh,calc(100svh - 325px));touch-action:pan-y}button:disabled{opacity:.38}#modal{letter-spacing:0}#mail img{max-height:56svh}#mail select{max-width:38%;font-size:14px;padding:8px 4px}#mail img{max-height:55svh}summary{padding:7px 0;color:#89f8dd;cursor:pointer;font-size:14px}#gallery[open]~img{max-height:24svh}#landscapes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-height:24svh;overflow:auto}#modal .scenic{background-size:cover;background-position:center;font-size:12px;padding:45px 2px 6px;border-radius:9px;text-shadow:0 1px 4px black}#modal .selected{border:2px solid #81feda}#modal #presets button{font-size:12px;padding:6px 8px;margin:2px}#presets{margin:0 0 8px}#viewSel{max-width:43%;font-size:14px}#modal img{max-height:min(46svh,calc(100svh - 350px))}#modal #fmt button{font-size:12px;padding:8px 5px}#unitBar{display:flex;padding:4px;border-radius:20px;background:#020d21aa;gap:3px;margin:12px auto 8px}#unitBar button{flex:1;padding:10px 0;border:none;background:transparent;color:#b3cbe4;font-weight:bold}#unitBar [aria-pressed=true]{background:#8af5d8;color:#052b32}#counter{font-size:clamp(23px,7.1vw,35px);font-variant-numeric:tabular-nums}#login p{font-size:14px}#result h1{font-size:17px;color:#d8e8ff}#login h1{font-size:23px}#homeMap{padding:6px 12px;margin-left:8px;color:#ffd78c}body{overflow-wrap:anywhere}</style><main><header><span>✦</span> EARTH ONLINE <button onclick="enabled=!enabled;this.textContent=enabled?'♫ 开':'♫ 关';bg()">♫ 开</button> <button id=sound onclick="mute=!mute;this.textContent=mute?'音效 关':'音效 开';tone([660])">音效 开</button></header>
+<canvas id=sky tabindex=0 width=900 height=580></canvas><small>↔ 拖动旋转地球 · 上下探索两极</small>
+<section id=login><h1>欢迎登录地球 Online</h1><p>玩家你好，你出生的那天，地球为你建了档。<br>来看看，我们一起走过了多少个日夜。</p><p><label for=birth>选择你的生日，开启第一次存档</label></p><input id=birth type=date min=1900-01-01><div id=msg role=status></div><button class=cta onclick="enter()">读取我的地球存档　→</button><button onclick="birth.value='2000-01-01';enter(true)">先看示例 · 2000 年元旦</button><p><small>按生日在本机时区的零点估算<br>生日只在本机计算，不保存、不上传</small></p></section>
+<article hidden id=result><b id=badge></b><h1>你已在地球上度过</h1><strong id=counter></strong><div id=unitBar aria-label="切换时间单位"></div><small id=clockNote></small><aside><footer><span id=days></span><span id=next></span></footer><progress max=1000 id=progress></progress><p id=wish></p><button onclick="change()">✦　抽一封地球来信</button></aside><button class=cta onclick="poster()">设计纪念卡　↗</button><button onclick="reset()">更改日期</button></article>
+<dialog id=mail><div><select aria-label="想听什么" id=mood onchange="chooseMood()"><option value="-1">随心抽信</option></select> <select aria-label="选择来信地点" id=region onchange="chooseView()"><option value="-1">随机风景</option></select> <button onclick="mail.close()">关闭</button></div><img id=mailImg alt="地球邮局明信片"><button id=prevMail onclick="cursor--;showMail()">上一封</button> <button onclick="change()">再抽一封</button> <a id=mailSave download="EarthPost.png">保存</a><button class=cta onclick="poster()">用这封信做纪念卡 →</button></dialog>
+<dialog id=modal><header><button onclick="modal.close()">‹ 返回</button> 制卡室 <select id=viewSel aria-label="选择风景" onchange="selectBackground(+this.value)"></select></header>
+<details id=gallery><summary>按心情配卡 · 看风景相册</summary><label><input id=keepText type=checkbox onchange="draw()">锁定原句</label><div id=presets></div><div id=landscapes></div></details><div id=picker><button onclick="styleCard(theme-1)">◀</button> <select id=themeSel onchange="styleCard(+this.value)"></select> <button onclick="styleCard(theme+1)">▶</button></div>
+<div id=fmt><button onclick="fmt(0)">方图 1:1</button> <button class=chosen onclick="fmt(1)">海报 3:4</button> <button onclick="fmt(2)">壁纸 9:16</button> <button onclick="fmt(3)">横版</button></div>
+<input id=aliasName maxlength=8 placeholder="署名（选填）" oninput="draw()"> <label><input type=checkbox id=exact onchange="draw()"> 显示所选时长</label><img id=pic alt="分享图预览"><small id=tip>可长按图片保存，或直接截图</small><div id=actions><button onclick="modal.close();tone([420])">返回</button><a id=save download="EarthOnline.png">保存图片</a><button onclick="send()">系统分享</button></div></dialog></main>
+<script>
+let ac,mute=false,start,idx=0,demo=false,stamp,photo,letters=['你走过的每一天，都算数。','可以暂停赶路，看看今天的云。','今天的隐藏任务，是好好吃顿饭。','不用一直升级，也可以在这里看日落。','谢谢你，给这颗星球带来了一种新的笑声。','普通的一天，也值得存档。']
+function tone(notes){try{if(mute)return;ac??=new AudioContext();ac.resume();notes.forEach((n,i)=>{let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.085;o.frequency.value=n;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.085,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.start(t);o.stop(t+.33)})}catch{}}
+const music=new Audio('view1.mp3');music.preload="none";music.loop=true;music.volume=.36
+let enabled=true
+function bg(){if(enabled)music.play().catch(()=>{});else music.pause()}
+document.addEventListener('pointerdown',bg,{once:true})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)music.pause();else if(music.currentTime)bg()})
+const c=sky.getContext('2d'),R=242,S=R*2,layer=document.createElement('canvas')
+layer.width=layer.height=S
+const ctx=layer.getContext('2d'),buf=ctx.createImageData(S,S),pix=buf.data
+let yaw=1.95,pitch=.27,v=.001,down=false,xx,yy,ready=false,tex,stars=Array.from({length:235},()=>[Math.random()*900,Math.random()*580,Math.random()**4*2+.7])
+sky.onpointerdown=e=>{sky.setPointerCapture(e.pointerId);down=true;xx=e.clientX;yy=e.clientY;v=0}
+sky.onpointermove=e=>{if(!down)return;let f=5/sky.clientWidth;yaw+=(xx-e.clientX)*f;v=Math.max(-.045,Math.min(.045,(xx-e.clientX)*f));pitch=Math.max(-1.57,Math.min(1.57,pitch+(e.clientY-yy)*f));xx=e.clientX;yy=e.clientY}
+sky.onlostpointercapture=()=>down=false
+sky.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();yaw+=e.key=='ArrowRight'?.18:e.key=='ArrowLeft'?-.18:0;pitch=Math.max(-1.57,Math.min(1.57,pitch+(e.key=='ArrowDown'?.15:e.key=='ArrowUp'?-.15:0)))}}
+let grid=[]
+for(let j=0;j<S;j++)for(let i=0;i<S;i++){let x=(i-R)/R,y=(R-j)/R,z=Math.sqrt(1-x*x-y*y);if(!z)continue;let sun=-.72*x+.58*y+.59*z,lit=Math.min(1,Math.max(0,(sun+.1)*4)),rim=(1-z)**3;grid.push(i+j*S,x,y,z,Math.max(.025,.35*lit+.78*Math.max(0,sun)),1-lit,rim)}
+function space(t){
+c.clearRect(0,0,900,580);for(let [x,y,r] of stars){c.globalAlpha=.6+.38*Math.sin(t/850+x);c.fillStyle=x%5<2?'#ffe6bb':'#cffaff';c.beginPath();c.arc(x,y,r,0,6.29);c.fill();if(r>2.35){c.shadowBlur=12;c.shadowColor='#bde9ff';c.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4,l=i%2?2:r*3.7;c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l)}c.fill();c.shadowBlur=0}}c.globalAlpha=1
+if(!ready)return
+if(!down){v=v*.91+.00022;yaw+=v}
+let h=Math.cos(pitch),k=Math.sin(pitch),[d,n,w]=tex
+for(let l=0;l<grid.length;){let p=grid[l++]*4,x=grid[l++],y=grid[l++],z=grid[l++],b=grid[l++],e=grid[l++],r=grid[l++],u=(1024+(Math.atan2(x,z*h-y*k)+yaw)*325.949)&2047,j=Math.min(1023,511.99-Math.asin(y*h+z*k)*325.949)|0,o=(j*2048+u)*4,m=w[(j*2048+((u+(t/360|0))&2047))*4+3]*.002
+for(let a=0;a<3;a++)pix[p+a]=(d[o+a]*(1-m)+m*255)*b*(1+.19*a)+e*n[o+a]*1.1+(a==2?240:a==1?175:66)*r+e*(4+a*8)
+pix[p+3]=255}
+ctx.putImageData(buf,0,0);let g=c.createRadialGradient(450,290,R-2,450,290,R+48);g.addColorStop(0,'#9aeeff');g.addColorStop(.16,'#468cff80');g.addColorStop(1,'#347bff00');c.fillStyle=g;c.fillRect(155,0,590,580);c.drawImage(layer,450-R,290-R)}
+Promise.all(['view2.jpg','view3.png','view4.png'].map(src=>new Promise(resolve=>{let im=new Image;im.onload=()=>{let a=document.createElement('canvas');a.width=2048;a.height=1024;let g=a.getContext('2d');g.drawImage(im,0,0,2048,1024);resolve(g.getImageData(0,0,2048,1024).data)};im.src=src}))).then(arr=>{tex=arr;ready=true})
+let prev=-100
+function animate(t){if(!document.hidden&&!modal.open&&!mail.open&&t-prev>37){space(t);prev=t}requestAnimationFrame(animate)}animate(0)
+
+birth.max=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
+birth.onchange=()=>tone([440,554])
+function enter(ex=false){if(!birth.value||!birth.checkValidity()){msg.textContent='请选择 1900 年至今天之间的日期';tone([220,165]);return}demo=ex;start=+new Date(birth.value+'T00:00:00');login.hidden=true;result.hidden=false;idx=Math.floor(Math.random()*letters.length);wish.textContent=letters[idx];tick();tone([330,494,659,830,988])}
+let unit=0
+const units=['秒','分钟','小时','天','年']
+function ageAt(t){
+ const born=new Date(start),now=new Date(t),y=now.getFullYear(),m=born.getMonth()
+ const day=Math.min(born.getDate(),new Date(y,m+1,0).getDate())
+ return y-born.getFullYear()-Number(t<+new Date(y,m,day))
+}
+function duration(t){return unit===4?ageAt(t):Math.floor((t-start)/[1000,60000,3600000,86400000][unit])}
+function selectUnit(n){unit=n;tick();tone([440+n*66]);counter.animate([{opacity:.35,transform:'translateY(4px)'},{opacity:1}],220)}
+function tick(){if(result.hidden)return
+ let now=Date.now(),d=Math.floor((now-start)/86400000)
+ counter.textContent=duration(now).toLocaleString('en-US')+' '+units[unit]
+ clockNote.textContent=unit===4?'按已过生日计算周岁 · 闰日生在平年按 2 月 28 日':'按本地生日零点估算 · '+(unit===3?'每满 24 小时计一天':'实时更新')
+ badge.textContent=(demo?'示例 · ':'')+'欢迎你，地球玩家'
+ days.textContent='第 '+(d+1).toLocaleString()+' 个地球日'
+ next.textContent='再过 '+(1000-d%1000)+' 天满 '+(d-d%1000+1000)+' 天';progress.value=d%1000
+ Array.from(unitBar.children).forEach((b,i)=>b.setAttribute('aria-pressed',unit===i))
+}
+units.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>selectUnit(i);unitBar.append(b)})
+
+setInterval(tick,250)
+const world=[["冰岛 · 赫本极光", "等了很久都没等到好消息，连说一句“再等等”都觉得累了吧。", "今晚地球开了盏绿灯。你可以什么都不做，光是看着。", "你没法叫极光准时出现，但你可以替自己推开一次门。", "宝子，地球今晚把氛围灯调到最贵那一档了。你坐前排。", "看极光的第一秒，我许了个愿。第二秒，我想叫你快看。"], ["瑞士 · 马特洪峰", "大家都在问你爬到哪儿了。我想问问，鞋磨脚吗？", "把背包卸下来吧。山顶明天还在，这片雪也不会催你。", "今天只走到下一个路标。走到了，再决定要不要继续。", "山顶风大，卷王的发型也扛不住。咱们山腰喝茶。", "要是你也在，我就能把手揣进你另一边的口袋。"], ["蒙古 · 风过草原", "你说想辞职，大家忙着算工资。其实你只是想喘口气。", "先在草地上躺平。风吹过来，连草都不用站得笔直。", "眼前没有脚印也没关系。草原这么大，可以自己挑方向。", "今日工位已升级。全景落地天，天然空调，同事是羊。", "这儿信号不太好。想你这件事，倒是一格都没掉。"], ["椰风白沙", "上次请假还是因为生病吧。好好的时候，也值得放一天假。", "今天最重要的行程，是跟着树影挪一挪躺椅。", "先把脚伸进海水里。做想做的事，可以从这么小开始。", "班味太浓？已安排海风强力漂洗，禁止加班烘干。", "给你留了树荫底下那个位置。冰块快化了，慢慢来也行。"], ["冰岛 · 蓝冰洞", "你习惯把话咽回去，久了，别人真以为你不委屈。", "今天不用把坚强演完。想哭就在这儿哭一小会儿。", "看，光从很窄的地方也能进来。先给自己留一道缝。", "内耗已放进冰箱冷静。取件码忘了，正好。", "还记得我们把手贴在车窗上，隔着雾画的那颗心吗？"], ["赤岩荒原", "你已经很省了，月底还是紧巴巴的。这份难处，我听见了。", "沙漠里能找到一小片阴凉，就值得把脚步停一停。", "先喝水，再认路。难事拆开，一次只处理眼前这一件。", "正在加载人生地图。前方没有导航，但有超大号猫砂盆。", "我拍了一路的石头。你在的话，肯定能给每一块起名。"], ["翡翠瀑布", "白天还能和人说笑，一关上门，眼泪就落下来了吧。", "水声这么大，正好替你盖住脑子里那句“早知道”。", "卡住的时候换条路。水绕过岩石，一样能往前走。", "今天的消息统一回复：正在瀑布底下洗脑，晚点再卷。", "小时候你说瀑布后面有山洞。我到现在还会多看一眼。"], ["山湖木屋", "回到家还坐在车里那几分钟，是你一天里难得的安静吧。", "给自己倒杯热水，等湖里的山慢慢站稳。", "就算今天只整理好一张桌子，也给明天腾出了开始的地方。", "本人已开启湖景省电模式，非奶茶订单暂不唤醒。", "想和你住进这间小屋。你煮面，我负责把窗户擦亮。"], ["银河雪岭", "深夜翻来覆去想的那件事，白天你连提都没提。", "闭眼吧。星星有自己的夜班，今晚不用你来值。", "认真准备过的那些夜晚，成绩单上写不下，我替你记着。", "宇宙客服提醒：凌晨两点禁止给人生打差评。", "很久没聊天了。看到星星，还是想喊你出来趴窗台。"], ["雾中松林", "别人说你变安静了。只有你知道，解释一遍要花多少力气。", "森林把声音调小了。现在连你自己的呼吸都听得清。", "雾没散也能走。看得见脚下两步，就先走两步。", "今日社交额度用完了。接下来只接受松鼠加好友。", "想一起走那种很长的路，哪怕一路都不说话。"], ["暮色潮汐", "终于熬到下班，连喜欢的歌都懒得点开。今天真够长的。", "浪退回去的时候，海也没有责怪它。你也歇会儿。", "那封不敢发的简历，今天投一份试试。涨潮总有第一朵浪。", "今天的破事先放沙滩上。下一波，海水负责撤回。", "我试着把你的名字写小一点，想让海晚一点带走。"], ["青绿山谷", "看到同龄人的好消息，替他们开心，也有一点难过。都是真的。", "别急着去山那边。这里刚好有一整片绿，够你看很久。", "哪怕拐了几个弯，你走过的路也没有白走。回头看看吧。", "山谷有回音。对它喊一句“放假”，快乐自动翻倍。", "真想给小时候的我们寄张照片。你看，游戏里的草地真有。"], ["日照雪峰", "每次都差一点，真的比差很多还让人不甘心。", "不用为了看日出，逼自己整夜不睡。雪山替你接住了光。", "今天把错的那道题弄懂。下次见面，它就归你了。", "山顶已经镀金，轮到我的工资条了吗？", "你以前说想看一次日照金山。今天我先替你看到了。"], ["湖畔花海", "照顾大家的喜好久了，你还记得自己最喜欢什么颜色吗？", "花开得这么热闹，你可以只挑一朵，慢慢看。", "那个一直想学的爱好，今天就给它十分钟吧。", "你的精神状态已被鲜花接管，正在大面积开摆。", "路过花店想起你。后来才发现，原来我记得你喜欢的花。"], ["山野营地", "撑起一个家的人，也会有想回家当小孩的时候。", "今天先把帐篷扎好。要走多远，明早睡醒再说。", "第一晚会手忙脚乱，第二晚你就知道风绳该往哪儿拉了。", "今晚豪华单间，屋顶可拆，星空不限量供应。", "最怀念的其实是那次露营，泡面刚好有两双筷子。"], ["碧湖小舟", "明明每一天都很忙，却说不出自己到底往前走了多远。", "把桨放下五分钟，听听水碰到船舷的声音。", "船头只转一点点，远处的落脚点就会不同。试试新方向。", "当前人生进度：划水。经核实，确实在前进。", "下次你来掌舵吧。我想坐在船头，给你拍张笑起来的照片。"], ["红岩公路", "有时最累的，是明明很迷茫，还得对家里说一切顺利。", "路边有个停车位。你可以停一下，不用给谁解释。", "走错出口就重新规划。上一个路口不用再回去证明什么。", "生活刚说前方拥堵，我决定就地开启车载演唱会。", "有些歌一响，我又坐回那年你开车的副驾驶。"], ["层峦云海", "有时候你需要的，只是有人把那句“后来呢”问完。", "先让眼睛去远处旅行一会儿。屏幕里的事，等一等。", "试着把最难开口的那句话写下来。先写给自己也可以。", "脑内会议暂停，几百个想法全部送去山里团建。", "山外还有山。好想知道，住在那一边的你今天过得怎样。"], ["晨光原野", "昨晚没睡好，今天还要装得很有精神。辛苦你了。", "拉开一点窗帘就好。让今天轻轻地开始。", "今天不用补完昨天的欠账。先做一件对现在的你有用的事。", "新的一天已开机。本人还在缓冲，早餐优先加载。", "以前嫌你催我起床。现在偶尔会想念厨房那一声“快凉了”。"], ["深空星云", "你那么认真发出去的一段话，只等到一个“嗯”。那一刻挺冷的吧。", "地球一直在转，你躺着也在旅行。今晚安心休息。", "把那个想法说给一个人听。星星也曾经只是一个小亮点。", "宇宙这么大，凭什么只有我的周末这么小？", "有些人已经很久没见了，却还在我讲的故事里频繁出场。"]],images=["view5.jpg", "view6.jpg", "view7.jpg", "view8.jpg", "view9.jpg", "view10.jpg", "view11.jpg", "view12.jpg", "view13.jpg", "view14.jpg", "view15.jpg", "view16.jpg", "view17.jpg", "view18.jpg", "view19.jpg", "view20.jpg", "view21.jpg", "view22.jpg", "view23.jpg", "view24.jpg"];
+const places=world.map(w=>w[0]),moods=['想被懂','想歇歇','想振作','想笑笑','想念谁']
+letters=world.flatMap(w=>w.slice(1))
+const views=images.map(src=>{const im=new Image();im.dataset.src=src;return im})
+let visited=[],cursor=-1,bag=[],place=-1,feeling=-1,seen=new Set()
+function scenery(b,k){let im=views[k],w=b.canvas.width,h=820;if(!im.src)im.src=im.dataset.src;if(!im.naturalWidth){b.fillStyle='#123245';b.fillRect(0,0,w,h);im.addEventListener('load',()=>{if(mail.open&&idx/5>>0===k)showMail();if(modal.open)draw()},{once:true});return}let r=Math.max(w/im.width,h/im.height);b.drawImage(im,(w-im.width*r)/2,(h-im.height*r)/2,im.width*r,im.height*r)}
+function change(){
+let choices=letters.map((_,i)=>i).filter(i=>(place<0||Math.floor(i/5)===place)&&(feeling<0||i%5===feeling))
+if(choices.length===1&&idx===choices[0]&&cursor>=0){place=-1;region.value=-1;return change()}
+let pool=choices.filter(i=>!seen.has(i))
+if(!pool.length){choices.forEach(i=>seen.delete(i));pool=choices}
+if(pool.length>1)pool=pool.filter(i=>i!==idx)
+let n=pool[Math.floor(Math.random()*pool.length)];seen.add(n);visited.splice(cursor+1);visited.push(n);cursor++;showMail()}
+function resetChoices(){feeling=place=-1;region.value=mood.value='-1';seen.clear();visited=[];cursor=-1}
+function chooseMood(){feeling=+mood.value;place=-1;region.value=-1;change()}
+function chooseView(){place=+region.value;feeling=-1;mood.value=-1;change()}
+function showMail(){
+idx=visited[cursor];let k=Math.floor(idx/5);wish.textContent=letters[idx]
+let a=document.createElement('canvas');a.width=1080;a.height=1440;let b=a.getContext('2d')
+b.fillStyle='#fff9ec';b.fillRect(0,0,1080,1440);scenery(b,k)
+let g=b.createLinearGradient(0,495,0,820);g.addColorStop(0,'#0000');g.addColorStop(1,'#041329c9');b.fillStyle=g;b.fillRect(0,495,1080,325)
+b.fillStyle='#fff';b.font='bold 31px system-ui';b.fillText('E A R T H    P O S T',68,682);b.font='bold 58px system-ui';b.fillText(places[k],64,767)
+b.fillStyle='#97724b';b.font='bold 32px system-ui';b.fillText(['给那个总说「没事」的你','给今天辛苦了的你','给准备再试一次的你','给想松一口气的你','给心里住着一个人的你'][idx%5],72,929)
+wrap(b,letters[idx],72,1038,904,47,'#363332')
+b.fillStyle='#af9576';b.fillRect(72,1280,935,2);b.font='29px system-ui';b.fillText('地球邮局    /    '+new Date().toLocaleDateString('zh-CN'),72,1365);b.textAlign='right';b.fillText('寄给此刻的你   ♡',1004,1365)
+mailImg.src=mailSave.href=a.toDataURL();mailSave.download=places[k]+'.png';prevMail.disabled=cursor===0;if(!mail.open)mail.showModal();mailImg.animate([{opacity:.15,transform:'rotate(-3deg) translateY(17px)'},{opacity:1,transform:'none'}],350);tone([523,659,784])}
+function selectBackground(k){sceneId=k;viewSel.value=k;document.querySelectorAll('.scenic').forEach((x,j)=>x.classList.toggle('selected',j===k));if([0,8,10].includes(theme))styleCard(2);else draw()}
+function preset(i){let [v,t]=[[0,2],[1,4],[2,11],[3,1],[4,5],[6,7],[8,6],[13,3],[14,9],[19,0]][i];sceneId=v;styleCard(t);viewSel.value=v;gallery.open=false}
+'追光的人 攀登者 草原旅人 海岛放空 冰川探险 森林漫步 观星人 爱花的人 露营搭子 宇宙玩家'.split(' ').forEach((text,i)=>{let btn=document.createElement('button');btn.textContent=text;btn.onclick=()=>preset(i);presets.appendChild(btn)})
+moods.forEach((m,i)=>mood.add(new Option(m,i)))
+places.forEach((p,i)=>{let btn=document.createElement('button');btn.className='scenic';btn.dataset.bg='linear-gradient(transparent,#000b),url('+images[i]+')';btn.textContent=p;btn.onclick=()=>{selectBackground(i);gallery.open=false};landscapes.appendChild(btn)})
+
+function wrap(b,s,x,y,max,size,color,align='left'){b.font='bold '+size+'px system-ui';b.fillStyle=color;b.textAlign=align;let row='';for(let ch of s){if(b.measureText(row+ch).width>max&&!('，。！？、：'.includes(ch))){b.fillText(row,x,y);row='';y+=size*1.55}row+=ch}b.fillText(row,x,y)}
+const themes='星际护照 登机牌 拍立得 黑胶唱片 晨报 档案胶片 风景放映 世界邮票 像素街机 夜班车票 星球名片 旅行手账'.split(' ')
+let theme=0,ratio=1,sceneId=0
+gallery.ontoggle=()=>{if(gallery.open)for(let b of landscapes.children)b.style.backgroundImage=b.dataset.bg};function poster(){if(mail.open)mail.close();keepText.checked=false;theme=2;gallery.open=false;stamp=Date.now();sceneId=Math.floor(idx/5);viewSel.value=sceneId;exact.checked=unit===4;tip.textContent='时长可能透露生日 · 左右滑动切换版式';modal.showModal();styleCard(theme)}
+function styleCard(i){document.querySelectorAll(".scenic").forEach((v,j)=>v.classList.toggle("selected",j===sceneId));theme=(i+12)%12;themeSel.value=theme;draw();tone([523,784])}
+function fmt(i){ratio=i;document.querySelectorAll('#fmt button').forEach((b,k)=>b.classList.toggle('chosen',k===i));draw()}
+function draw(){
+let a=document.createElement('canvas'),h=a.height=[1080,1440,1920,1080][ratio];a.width=1080;let b=a.getContext('2d'),n=theme,s=Math.floor((stamp-start)/1000),d=Math.floor(s/86400),amount=exact.checked?duration(stamp).toLocaleString('en-US')+' '+units[unit]:d<100?'初来地球':Math.floor(d/100)*100+'+ 天',nick=aliasName.value.trim()||'地球玩家',date=new Date(stamp).toLocaleDateString('zh-CN'),text=letters[keepText.checked?idx:sceneId*5+idx%5],ink=['#dcfff5','#112b4e','#44333b','#fbdabe','#251c16','#f4d2a9','#fff7db','#194939','#ccff67','#fff2d2','#192e59','#4c3533'][n],paper=['#091833','#f4edcf','#fffdf1','#281a2f','#fff4da','#151414','#452443','#d4f3e6','#0c1e19','#122743','#dbe6ff','#f4d6c8'][n]
+function box(x,y,w,h,c){b.fillStyle=c;b.fillRect(x,y,w,h)}
+function line(t,x,y,z,col=ink,max=920,align='left',face='system-ui'){b.textAlign=align;b.fillStyle=col;b.font='bold '+z+'px '+face;b.fillText(t,x,y,max)}
+function mid(t,y,z,col=ink){line(t,540,y,z,col,935,'center')}
+function disc(x,y,r,c){b.fillStyle=c;b.beginPath();b.arc(x,y,r,0,7);b.fill()}
+let art=document.createElement('canvas');art.width=1080;art.height=820;scenery(art.getContext('2d'),sceneId)
+function crop(x,y,w,height){let sc=Math.max(w/1080,height/820);b.drawImage(art,(1080-w/sc)/2,(820-height/sc)/2,w/sc,height/sc,x,y,w,height)}
+function globe(x,y,r){b.drawImage(sky,x-r*1.85,y-r*1.19,r*3.7,r*2.38)}
+box(0,0,1080,h,paper)
+let Y=h-435,label=demo?'示例玩家':nick
+if(n===0){globe(540,Y*.5,Math.min(360,Y*.37));mid('✦   EARTH ONLINE   /   星际护照   ✦',85,35);mid('ORBIT    •    03     /     '+label,Y-15,39)}
+if(n===1||n===9){let dark=n===9;box(0,0,1080,145,dark?'#283758':'#ffae64');line(dark?'深夜列车   /   NIGHT EXPRESS':'登机牌    /    BOARDING PASS',64,92,45);crop(60,180,960,Y-363);line(dark?'月台 07    →    明天':'EARTH    ✈    未来',66,Y-83,60,ink,620);line(label,1010,Y-83,42,ink,295,'right');for(let x=0;x<1080;x+=29)box(x,Y-22,15,4,ink);disc(0,Y-22,28,'#758894');disc(1080,Y-22,28,'#758894')}
+if(n===2||n===11){if(n===11){for(let i=0;i<h;i+=41)box(0,i,1080,1,'#b77c7744');b.save();b.translate(540,Y/2);b.rotate(-.044);b.translate(-540,-Y/2);box(75,58,930,Y-130,'#fff9ea');crop(95,78,890,Y-225);box(385,27,310,65,'#afbd9bd9');b.restore()}else crop(54,54,972,Y-129);line(label+'    /    '+places[sceneId],85,Y-8,36)}
+if(n===3){let r=Math.min(400,Y*.39);for(let i=r;i>r*.41;i-=7)disc(540,Y*.51,i,i%2<1?'#121222':'#353142');b.save();b.beginPath();b.arc(540,Y*.51,r*.42,0,7);b.clip();crop(540-r*.42,Y*.51-r*.42,r*.84,r*.84);b.restore();disc(540,Y*.51,16,paper);line('SIDE A   /   '+label,70,74,32);for(let i=0;i<80;i++)box(66+12*i,Y-66,6,8+40*Math.abs(Math.sin(i*i)),ink)}
+if(n===4){mid('地 球 晨 报',121,94);box(66,156,948,7,ink);line('第 '+(idx+1)+' 期    /    '+label+' 的今日特刊',70,218,34);crop(70,250,940,Y-284);box(70,Y-18,940,3,ink)}
+if(n===5){for(let i=20;i<Y;i+=60){box(20,i,34,34,ink);box(1026,i,34,34,ink)}crop(81,32,918,Y-184);line('▶ REC     '+label+'     /      FRAME  '+(idx+1),92,Y-61,39)}
+if(n===6){crop(0,0,1080,Y+260);let g=b.createLinearGradient(0,Y-260,0,Y+260);g.addColorStop(0,'#45244300');g.addColorStop(1,paper);box(0,Y-260,1080,520,g);box(44,42,500,88,'#120c2b88');line(label+' 的私人放映厅',72,100,37,ink,440)}
+if(n===7){box(75,68,930,Y-188,'#fffceb');crop(104,98,872,Y-248);for(let i=75;i<=1005;i+=36){disc(i,68,9,paper);disc(i,Y-120,9,paper)}line('AIR MAIL    /    '+label+'    ·    '+places[sceneId],88,Y-35,38)}
+if(n===8){for(let i=0;i<1080;i+=54)box(i,0,1,h,'#88ffb422');for(let j=0;j<h;j+=54)box(0,j,1080,1,'#88ffb422');line('P1   '+label,75,84,38);globe(540,Y*.5,Math.min(350,Y*.32));for(let i=0;i<18;i++)box(72+52*i,Y-70,43,35,i<13?ink:'#314330')}
+if(n===10){box(60,62,960,Y-122,'#fcfffb');disc(320,Y/2,176,'#0f1c36');b.save();b.beginPath();b.arc(320,Y/2,176,0,7);b.clip();globe(320,Y/2,161);b.restore();line(label,545,Y/2-20,60,ink,425);line('星球居民   /   03',545,Y/2+57,35);line('● ONLINE',545,Y/2+126,30,'#268374')}
+let centered=[0,2,3,6,8].includes(n),x=centered?540:75
+line(amount,x,Y+124,102,ink,930,centered?'center':'left',n===4?'serif':'system-ui')
+wrap(b,text,x,Y+220,910,41,ink,centered?'center':'left')
+line((demo?'示例 · ':'')+(exact.checked?(unit===4?'周岁':'本地零点估算'):'百日存档')+'   /   '+date,75,h-61,29,ink,590)
+if(n===1||n===9){for(let i=0;i<62;i++)box(695+i*5,h-107,1+(i*i%4),60,ink)}else line('EARTH ONLINE',1005,h-61,28,ink,295,'right')
+if(ratio===3){
+let wide=document.createElement('canvas');wide.width=1920;wide.height=1080
+let v=wide.getContext('2d');v.fillStyle=paper;v.fillRect(0,0,1920,1080)
+v.drawImage(a,0,0,1080,626,0,224,1080,626)
+v.fillStyle=ink;v.font='bold 32px system-ui';v.fillText('E A R T H   O N L I N E     /     '+themes[n],78,125)
+v.fillText(date+'    ·    '+(demo?'示例 · ':'')+(exact.checked?(unit===4?'周岁':'生日零点估算'):'百日存档'),78,975)
+v.fillRect(1098,106,3,860)
+v.font='bold 58px system-ui';v.fillText(label,1180,250,650)
+v.font='bold 85px system-ui';v.fillText(amount,1180,442,654)
+wrap(v,text,1180,605,612,42,ink)
+v.font='bold 30px system-ui';v.fillText('✦   '+places[sceneId],1180,950)
+a=wide
+}
+photo=pic.src=save.href=a.toDataURL('image/png');save.download='Earth-'+(theme+1)+'-'+a.width+'x'+h+'.png'
+}
+themes.forEach((v,i)=>themeSel.add(new Option((i+1)+' / '+v,i)))
+places.forEach((v,i)=>{region.add(new Option(v,i));viewSel.add(new Option(v,i))})
+let x0;pic.ontouchstart=e=>x0=e.touches[0].clientX;pic.ontouchend=e=>{let d=x0-e.changedTouches[0].clientX;if(Math.abs(d)>55)styleCard(theme-Math.sign(d))}
+
+save.onclick=()=>tone([784,988])
+async function send(){try{let f=new File([Uint8Array.from(atob(photo.split(',')[1]),c=>c.charCodeAt(0))],'EarthOnline.png',{type:'image/png'});if(!navigator.canShare?.({files:[f]}))throw Error();await navigator.share({files:[f]})}catch(e){if(e.name!='AbortError')tip.textContent='此浏览器不支持系统分享，请保存后分享'}} 
+</script></html>
